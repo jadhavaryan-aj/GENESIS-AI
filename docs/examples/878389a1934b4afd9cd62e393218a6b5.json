@@ -1,0 +1,490 @@
+{
+  "project": {
+    "id": "878389a1934b4afd9cd62e393218a6b5",
+    "request": {
+      "brief": "Create a 40-second cinematic Roblox horror story for YouTube Shorts. Use a consistent protagonist, suspenseful narration, an abandoned town, animated captions and background music. Do not use any paid API.",
+      "duration_ms": 40000,
+      "budget_usd": 0.0
+    },
+    "workflow": {
+      "name": "Roblox Stories Workflow",
+      "purpose": "Stage a block-style horror mystery",
+      "required": [
+        "subject brief"
+      ],
+      "optional": [
+        "reference IDs",
+        "style"
+      ],
+      "constraints": [
+        "fixed protagonist and spatial threat",
+        "planning only",
+        "no paid calls"
+      ],
+      "stages": [
+        {
+          "agent": "Master Director",
+          "needs": [],
+          "output": "brief",
+          "check": "constraints"
+        },
+        {
+          "agent": "Research Agent",
+          "needs": [
+            "Master Director"
+          ],
+          "output": "citations",
+          "check": "sources"
+        },
+        {
+          "agent": "Character Manager",
+          "needs": [
+            "Research Agent"
+          ],
+          "output": "identity card",
+          "check": "invariants"
+        },
+        {
+          "agent": "Scriptwriter",
+          "needs": [
+            "Character Manager"
+          ],
+          "output": "beats",
+          "check": "payoff"
+        },
+        {
+          "agent": "Storyboard Artist",
+          "needs": [
+            "Scriptwriter"
+          ],
+          "output": "scene sequence",
+          "check": "order"
+        },
+        {
+          "agent": "Cinematographer",
+          "needs": [
+            "Storyboard Artist"
+          ],
+          "output": "shots",
+          "check": "direction"
+        },
+        {
+          "agent": "Visual Specialist",
+          "needs": [
+            "Cinematographer"
+          ],
+          "output": "prompts",
+          "check": "style"
+        },
+        {
+          "agent": "Audio Specialist",
+          "needs": [
+            "Visual Specialist"
+          ],
+          "output": "mix",
+          "check": "clarity"
+        },
+        {
+          "agent": "Caption Specialist",
+          "needs": [
+            "Audio Specialist"
+          ],
+          "output": "cue sheet",
+          "check": "alignment"
+        },
+        {
+          "agent": "Video Editor",
+          "needs": [
+            "Caption Specialist"
+          ],
+          "output": "timeline",
+          "check": "duration"
+        },
+        {
+          "agent": "Thumbnail Specialist",
+          "needs": [
+            "Video Editor"
+          ],
+          "output": "cover",
+          "check": "readability"
+        },
+        {
+          "agent": "Model Router",
+          "needs": [
+            "Thumbnail Specialist"
+          ],
+          "output": "candidates",
+          "check": "availability"
+        },
+        {
+          "agent": "Budget Manager",
+          "needs": [
+            "Model Router"
+          ],
+          "output": "estimate",
+          "check": "zero spend"
+        },
+        {
+          "agent": "Quality Controller",
+          "needs": [
+            "Budget Manager"
+          ],
+          "output": "rubric",
+          "check": "unassessed criteria"
+        }
+      ],
+      "failure": "Stop at the failed stage and review recorded inputs before retry.",
+      "approval": "Approve the brief and inspect the final draft before any production.",
+      "final": "Markdown and JSON planning package"
+    }
+  },
+  "story": {
+    "title": "The Last Call",
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 8000,
+        "duration": 8000,
+        "visual": "A dead street clock flashes 00:01 as Nia enters the square.",
+        "characters": {
+          "nia": {
+            "style": "block-based",
+            "hair": "black bob",
+            "clothing": "yellow raincoat",
+            "face": "freckled cheeks",
+            "proportions": "square head and rectangular limbs"
+          }
+        },
+        "location": "abandoned town",
+        "camera": {
+          "framing": "wide",
+          "movement": "descend behind Nia"
+        },
+        "lighting": "cold moonlight",
+        "image_prompt": "Vertical 9x16, abandoned town, wide, cold moonlight. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A dead street clock flashes 00:01 as Nia enters the square.",
+        "video_prompt": "Vertical 9x16, abandoned town, wide, cold moonlight. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A dead street clock flashes 00:01 as Nia enters the square. descend behind Nia over 8000 ms, preserve silhouette.",
+        "narration": {
+          "start": 0,
+          "end": 7850,
+          "text": "The town had been empty for years. Then it counted down.",
+          "delivery": "Suspenseful close whisper, pause at punctuation"
+        },
+        "caption": {
+          "start": 0,
+          "end": 7850,
+          "text": "The town had been empty for years. Then it counted down.",
+          "animation": "Animate active word in amber on dark lower third"
+        },
+        "sound": {
+          "music": "Low bowed drone ducked under speech",
+          "effect": "one relay click"
+        },
+        "transition": "cut",
+        "dependencies": [
+          "portrait",
+          "bed"
+        ]
+      },
+      {
+        "id": "s2",
+        "start": 8000,
+        "end": 16000,
+        "duration": 8000,
+        "visual": "A payphone rings. Nia lifts the receiver with her left hand.",
+        "characters": {
+          "nia": {
+            "style": "block-based",
+            "hair": "black bob",
+            "clothing": "yellow raincoat",
+            "face": "freckled cheeks",
+            "proportions": "square head and rectangular limbs"
+          }
+        },
+        "location": "abandoned town",
+        "camera": {
+          "framing": "medium profile",
+          "movement": "track right"
+        },
+        "lighting": "cyan booth spill",
+        "image_prompt": "Vertical 9x16, abandoned town, medium profile, cyan booth spill. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A payphone rings. Nia lifts the receiver with her left hand.",
+        "video_prompt": "Vertical 9x16, abandoned town, medium profile, cyan booth spill. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A payphone rings. Nia lifts the receiver with her left hand. track right over 8000 ms, preserve silhouette.",
+        "narration": {
+          "start": 8000,
+          "end": 15850,
+          "text": "The voice on the line was mine.",
+          "delivery": "Suspenseful close whisper, pause at punctuation"
+        },
+        "caption": {
+          "start": 8000,
+          "end": 15850,
+          "text": "The voice on the line was mine.",
+          "animation": "Animate active word in amber on dark lower third"
+        },
+        "sound": {
+          "music": "Low bowed drone ducked under speech",
+          "effect": "two metallic rings"
+        },
+        "transition": "cut",
+        "dependencies": [
+          "portrait",
+          "bed"
+        ]
+      },
+      {
+        "id": "s3",
+        "start": 16000,
+        "end": 24000,
+        "duration": 8000,
+        "visual": "Her brass compass points straight at the boarded station.",
+        "characters": {
+          "nia": {
+            "style": "block-based",
+            "hair": "black bob",
+            "clothing": "yellow raincoat",
+            "face": "freckled cheeks",
+            "proportions": "square head and rectangular limbs"
+          }
+        },
+        "location": "abandoned town",
+        "camera": {
+          "framing": "insert",
+          "movement": "rack focus to station"
+        },
+        "lighting": "amber reflection",
+        "image_prompt": "Vertical 9x16, abandoned town, insert, amber reflection. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. Her brass compass points straight at the boarded station.",
+        "video_prompt": "Vertical 9x16, abandoned town, insert, amber reflection. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. Her brass compass points straight at the boarded station. rack focus to station over 8000 ms, preserve silhouette.",
+        "narration": {
+          "start": 16000,
+          "end": 23850,
+          "text": "It whispered, ‘Whatever you do, don't let me out.’",
+          "delivery": "Suspenseful close whisper, pause at punctuation"
+        },
+        "caption": {
+          "start": 16000,
+          "end": 23850,
+          "text": "It whispered, ‘Whatever you do, don't let me out.’",
+          "animation": "Animate active word in amber on dark lower third"
+        },
+        "sound": {
+          "music": "Low bowed drone ducked under speech",
+          "effect": "a breath through static"
+        },
+        "transition": "cut",
+        "dependencies": [
+          "portrait",
+          "bed"
+        ]
+      },
+      {
+        "id": "s4",
+        "start": 24000,
+        "end": 32000,
+        "duration": 8000,
+        "visual": "A second yellow sleeve pushes through a crack in the station door.",
+        "characters": {
+          "nia": {
+            "style": "block-based",
+            "hair": "black bob",
+            "clothing": "yellow raincoat",
+            "face": "freckled cheeks",
+            "proportions": "square head and rectangular limbs"
+          }
+        },
+        "location": "abandoned town",
+        "camera": {
+          "framing": "over shoulder",
+          "movement": "creep forward"
+        },
+        "lighting": "thin backlight",
+        "image_prompt": "Vertical 9x16, abandoned town, over shoulder, thin backlight. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A second yellow sleeve pushes through a crack in the station door.",
+        "video_prompt": "Vertical 9x16, abandoned town, over shoulder, thin backlight. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. A second yellow sleeve pushes through a crack in the station door. creep forward over 8000 ms, preserve silhouette.",
+        "narration": {
+          "start": 24000,
+          "end": 31850,
+          "text": "I knew that sleeve. I knew that shaking hand.",
+          "delivery": "Suspenseful close whisper, pause at punctuation"
+        },
+        "caption": {
+          "start": 24000,
+          "end": 31850,
+          "text": "I knew that sleeve. I knew that shaking hand.",
+          "animation": "Animate active word in amber on dark lower third"
+        },
+        "sound": {
+          "music": "Low bowed drone ducked under speech",
+          "effect": "timber strains"
+        },
+        "transition": "cut",
+        "dependencies": [
+          "portrait",
+          "bed"
+        ]
+      },
+      {
+        "id": "s5",
+        "start": 32000,
+        "end": 40000,
+        "duration": 8000,
+        "visual": "Nia drops the phone. Behind the glass, her reflection keeps talking.",
+        "characters": {
+          "nia": {
+            "style": "block-based",
+            "hair": "black bob",
+            "clothing": "yellow raincoat",
+            "face": "freckled cheeks",
+            "proportions": "square head and rectangular limbs"
+          }
+        },
+        "location": "abandoned town",
+        "camera": {
+          "framing": "close reflection",
+          "movement": "hold as Nia exits"
+        },
+        "lighting": "cyan fades to black",
+        "image_prompt": "Vertical 9x16, abandoned town, close reflection, cyan fades to black. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. Nia drops the phone. Behind the glass, her reflection keeps talking.",
+        "video_prompt": "Vertical 9x16, abandoned town, close reflection, cyan fades to black. Nia, block-based, black bob, yellow raincoat, freckled cheeks, square head and rectangular limbs, brass compass on right wrist. Nia drops the phone. Behind the glass, her reflection keeps talking. hold as Nia exits over 8000 ms, preserve silhouette.",
+        "narration": {
+          "start": 32000,
+          "end": 39850,
+          "text": "I ran. My reflection stayed to answer the phone.",
+          "delivery": "Suspenseful close whisper, pause at punctuation"
+        },
+        "caption": {
+          "start": 32000,
+          "end": 39850,
+          "text": "I ran. My reflection stayed to answer the phone.",
+          "animation": "Animate active word in amber on dark lower third"
+        },
+        "sound": {
+          "music": "Low bowed drone ducked under speech",
+          "effect": "dial tone cuts to silence"
+        },
+        "transition": "fade to black",
+        "dependencies": [
+          "portrait",
+          "bed"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "nia",
+      "name": "Nia",
+      "role": "protagonist",
+      "style": "block-based",
+      "proportions": "square head and rectangular limbs",
+      "face": "freckled cheeks",
+      "hair": "black bob",
+      "clothing": "yellow raincoat",
+      "accessories": [
+        "brass compass"
+      ],
+      "primary": [
+        "yellow"
+      ],
+      "secondary": [
+        "black"
+      ],
+      "personality": "curious but wary",
+      "references": [],
+      "rules": [
+        "keep compass on right wrist"
+      ],
+      "disallowed": [
+        "costume swaps"
+      ],
+      "history": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "portrait",
+      "description": "Original character sheet required"
+    },
+    {
+      "id": "bed",
+      "description": "Cleared music required"
+    }
+  ],
+  "advice": "Simulated planning suggestion for Create a 40-second cinematic Roblox horror story for YouTube Shorts. Use a consistent protagonist, suspenseful narration, an abandoned town, animated . Review [background-music-balancing]",
+  "recommendations": [
+    {
+      "selected": "mock-planner",
+      "reason": "Verified available zero-cost match within requested constraints",
+      "excluded": {
+        "claude": "Unavailable or unverified",
+        "gemini": "Unavailable or unverified",
+        "gpt": "Unavailable or unverified",
+        "llama": "Unavailable or unverified",
+        "qwen": "Unavailable or unverified"
+      }
+    },
+    {
+      "selected": null,
+      "reason": "No verified compatible zero-cost candidate",
+      "excluded": {
+        "kling": "Unavailable or unverified",
+        "ltx-video": "Unavailable or unverified",
+        "minimax": "Unavailable or unverified",
+        "seedance": "Unavailable or unverified",
+        "wan": "Unavailable or unverified"
+      }
+    }
+  ],
+  "budget": {
+    "api_usd": 0.0,
+    "scope": "Planning API fees only. Production costs unknown."
+  },
+  "quality": {
+    "scores": {
+      "requirements": null,
+      "structure": null,
+      "continuity": 100,
+      "feasibility": null,
+      "duration": 100,
+      "visual": null,
+      "alignment": 100,
+      "budget": 100
+    },
+    "observations": {
+      "requirements": "Not assessed. Requires creative review.",
+      "structure": "Not assessed. Requires creative review.",
+      "continuity": "Pass · Structured character attributes agree",
+      "feasibility": "Not assessed. Requires creative review.",
+      "duration": "Pass · Total milliseconds match brief",
+      "visual": "Not assessed. Requires creative review.",
+      "alignment": "Pass · Text and cue boundaries agree",
+      "budget": "Pass · Planning restricted to zero API fees"
+    },
+    "weights": {
+      "requirements": 20,
+      "structure": 15,
+      "continuity": 15,
+      "feasibility": 10,
+      "duration": 10,
+      "visual": 10,
+      "alignment": 10,
+      "budget": 10
+    },
+    "assessed_score": 100.0,
+    "threshold": 80,
+    "passed": true
+  },
+  "sources": [
+    "background-music-balancing",
+    "youtube-shorts-production",
+    "cinematic-lighting-fundamentals",
+    "narration-pacing",
+    "roblox-storytelling",
+    "suspense"
+  ],
+  "mode": "Deterministic simulated draft. No media generated."
+}
