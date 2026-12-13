@@ -245,6 +245,7 @@ class Index(Vault):
                 )
                 - 60,
             )
+            start = min(start, max(0, len(content) - 300))
             results[m.id] = dict(
                 id=m.id,
                 title=m.title,
@@ -258,13 +259,24 @@ class Index(Vault):
             )
         return sorted(results.values(), key=lambda x: (-x["score"], x["id"]))[:limit]
 
-    def context(self, q):
+    def context(self, q, *, brief=None):
         if not q.strip():
             return ""
         lessons = self.search(
             q, kind="lesson", status="approved", trust="reviewed", limit=2
         )
         knowledge = self.search(q, kind="knowledge", status="approved", limit=6)
+        # An explicitly named source takes priority over incidental keyword hits.
+        if brief:
+            named = [
+                r
+                for r in knowledge
+                if re.search(
+                    r"(?<!\w)" + re.escape(r["title"]) + r"(?!\w)", brief, re.I
+                )
+            ]
+            if named:
+                knowledge, lessons = named, []
         return "\n".join(
             f"[{r['id']}] {redact(r['excerpt'])}" for r in lessons + knowledge
         )[: self.cfg.context_limit]

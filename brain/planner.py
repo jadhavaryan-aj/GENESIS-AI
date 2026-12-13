@@ -217,7 +217,7 @@ class Planner(Index):
             if len(x) > 3
             and x not in ("create", "with", "from", "story", "short", "consistent")
         )
-        evidence = self.context(query)
+        evidence = self.context(query, brief=req.brief)
         t.move("CONTEXT_RETRIEVED")
         t.move("PLANNING")
         char, scenes = draft(i, req)
@@ -287,6 +287,14 @@ class Planner(Index):
                 Asset(id="bed", description="Cleared music required"),
             ],
             advice=outputs["Master Director"].artifact,
+            **(
+                {
+                    "mode": f"Director advice by local Ollama ({self.cfg.model}). "
+                    "Rule-based scenes. No media generated."
+                }
+                if self.cfg.provider == "ollama"
+                else {}
+            ),
             recommendations=routes,
             budget=Budget(),
             quality=quality,
