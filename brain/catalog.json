@@ -1,0 +1,195 @@
+{
+  "folders": {
+    "00-HOME": [
+      "Brain Dashboard.md",
+      "Master Index.md",
+      "Navigation.md",
+      "System Status.md",
+      "Quick Start.md"
+    ],
+    "01-CORE": [
+      "Brain Identity.md",
+      "Mission.md",
+      "System Constitution.md",
+      "Operating Principles.md",
+      "Decision Framework.md",
+      "Intelligence Protocol.md",
+      "Security Rules.md",
+      "Memory Rules.md",
+      "Learning Rules.md",
+      "Human Approval Policy.md"
+    ],
+    "02-AGENTS": [
+      "Agent Index.md",
+      "Master Director.md",
+      "Research Agent.md",
+      "Scriptwriter.md",
+      "Storyboard Artist.md",
+      "Cinematographer.md",
+      "Character Manager.md",
+      "Visual Specialist.md",
+      "Audio Specialist.md",
+      "Video Editor.md",
+      "Caption Specialist.md",
+      "Thumbnail Specialist.md",
+      "Model Router.md",
+      "Budget Manager.md",
+      "Quality Controller.md",
+      "Learning Agent.md"
+    ],
+    "03-KNOWLEDGE": [
+      "Artificial Intelligence/",
+      "Prompt Engineering/",
+      "Storytelling/",
+      "Scriptwriting/",
+      "Cinematography/",
+      "Photography/",
+      "Lighting/",
+      "Color Theory/",
+      "Character Design/",
+      "Animation/",
+      "Video Editing/",
+      "Sound Design/",
+      "Music/",
+      "Voiceovers/",
+      "Caption Design/",
+      "Graphic Design/",
+      "Marketing/",
+      "Social Media/",
+      "Content Safety/"
+    ],
+    "04-AI-MODELS": [
+      "Model Registry.md",
+      "Model Selection Framework.md",
+      "Model Pricing.md",
+      "Model Licensing.md",
+      "LLM/",
+      "Image/",
+      "Video/",
+      "Voice/",
+      "Music/",
+      "Transcription/",
+      "Embeddings/",
+      "Evaluation/"
+    ],
+    "05-API-INTELLIGENCE": [
+      "API Registry.md",
+      "Provider Capabilities/",
+      "Authentication Methods/",
+      "Rate Limits/",
+      "Pricing/",
+      "Failure Handling/",
+      "Integration Documentation/"
+    ],
+    "06-WORKFLOWS": [
+      "Workflow Index.md",
+      "YouTube Shorts/",
+      "Instagram Reels/",
+      "Roblox Stories/",
+      "Minecraft Stories/",
+      "Horror Stories/",
+      "Advertisements/",
+      "Documentaries/",
+      "Image Generation/",
+      "Video Generation/",
+      "Voiceover Generation/",
+      "Thumbnail Generation/"
+    ],
+    "07-PROMPT-LIBRARY": [
+      "System Prompts/",
+      "Image Prompts/",
+      "Video Prompts/",
+      "Character Prompts/",
+      "Cinematic Prompts/",
+      "Storytelling Prompts/",
+      "Negative Prompts/",
+      "Evaluated Prompts/"
+    ],
+    "08-MEMORY": [
+      "Semantic/",
+      "Episodic/",
+      "Procedural/",
+      "User Preferences/",
+      "Project Context/",
+      "Lessons/"
+    ],
+    "09-PROJECTS": [
+      "Active/",
+      "Completed/",
+      "Archived/",
+      "Examples/"
+    ],
+    "10-CHARACTERS": [
+      "Character Registry.md",
+      "Character Profiles/",
+      "Character Relationships/",
+      "Character Consistency/"
+    ],
+    "11-RESEARCH": [
+      "AI Industry/",
+      "Content Trends/",
+      "Platform Guidelines/",
+      "Research Sources/",
+      "Unverified Claims/"
+    ],
+    "12-EXPERIENCES": [
+      "Successful Generations/",
+      "Failed Generations/",
+      "User Feedback/",
+      "Quality Evaluations/",
+      "Improvement Proposals/"
+    ],
+    "13-DECISIONS": [
+      "Architecture/",
+      "Model Selection/",
+      "Workflow Selection/",
+      "Approved Changes/"
+    ],
+    "14-EVALUATION": [
+      "Quality Rubrics/",
+      "Benchmark Cases/",
+      "Test Results/",
+      "Model Comparisons/"
+    ],
+    "15-SYSTEM": [
+      "System Changelog.md",
+      "Brain Version.md",
+      "Capability Matrix.md",
+      "Known Limitations.md",
+      "Development Status.md"
+    ],
+    "16-TEMPLATES": [
+      "Knowledge Template.md",
+      "Agent Template.md",
+      "Model Template.md",
+      "Workflow Template.md",
+      "Project Template.md",
+      "Character Template.md",
+      "Experience Template.md",
+      "Research Template.md",
+      "Feedback Template.md",
+      "Decision Template.md",
+      "Learning Proposal Template.md"
+    ],
+    "17-MAPS-OF-CONTENT": [],
+    "98-INBOX": [],
+    "99-ARCHIVE": []
+  },
+  "roles": {
+    "Master Director": "Responsible for understanding user requests, identifying constraints, assigning tasks, selecting workflows, coordinating agents and reviewing production plans.",
+    "Research Agent": "Responsible for collecting and validating information, identifying sources and distinguishing verified findings from assumptions.",
+    "Scriptwriter": "Responsible for storytelling, hooks, narration, dialogue, pacing, calls to action and adaptation to requested duration.",
+    "Storyboard Artist": "Responsible for splitting content into scenes and defining scene objectives, visual compositions, transitions and narration alignment.",
+    "Cinematographer": "Responsible for camera angles, camera movement, framing, lighting, composition, lens-style descriptions and visual continuity.",
+    "Character Manager": "Responsible for maintaining character identities, clothing, colors, physical features, reference assets and continuity constraints.",
+    "Visual Specialist": "Responsible for image prompts, video prompts, negative prompts, aspect ratios, style consistency and generation instructions.",
+    "Audio Specialist": "Responsible for narration, voice characteristics, background music, sound effects, audio balancing and timing requirements.",
+    "Video Editor": "Responsible for production timelines, transitions, scene ordering, editing instructions and future rendering specifications.",
+    "Caption Specialist": "Responsible for subtitle segmentation, caption timing, readability, placement and accessibility.",
+    "Thumbnail Specialist": "Responsible for visual hierarchy, thumbnail concepts, text placement and consistency with the project's content.",
+    "Model Router": "Responsible for selecting suitable AI model candidates based on documented capabilities, cost, availability, hardware and licensing restrictions.",
+    "Budget Manager": "Responsible for estimating costs, validating budgets, identifying unknown costs and blocking unauthorized paid generation.",
+    "Quality Controller": "Responsible for checking structured outputs against requirements, duration constraints, quality rubrics and consistency rules.",
+    "Learning Agent": "Responsible for recording feedback, extracting candidate lessons, proposing knowledge improvements and identifying recurring failures."
+  }
+}

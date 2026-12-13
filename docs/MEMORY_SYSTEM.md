@@ -1,0 +1,7 @@
+# Memory operations
+
+Use POST /api/v1/memory/record with a title, body, domain and type. Semantic, episodic, procedural and consented preference records enter 08-MEMORY as drafts. Knowledge, research and failure captures enter 98-INBOX for review. The service deduplicates text within type and project. Use memory/search for 08 and knowledge/search for the entire vault. The temporary context string expires at the end of planning. Task results and limited artifacts persist.
+
+The Python service exposes note(id) and revise(id, expected, body). Pass the current hash as expected. Use action="archive" for logical archival, version=prior_hash to restore a previous body, or action="delete", confirm=True for removal from the active vault. History remains in runtime/versions and prior backups. Revision is restricted to mutable collections. Preserve IDs on rename. Metadata constraints live in brain/schemas.py. Confidence is a heuristic.
+
+Run brain index after external edits. Hash comparison catches changes with equal timestamps. Chunks follow headings and split at 1,400 characters. FTS5 supplies candidate matches. Without it, scans use the same whole-word ranking. BRAIN_WEIGHTS accepts JSON with keyword, metadata, trust and related weights. Stable craft notes have no age penalty. BRAIN_CONTEXT_LIMIT bounds approved excerpts in characters. Embeddings and automatic file watching are future work.

@@ -1,0 +1,204 @@
+{
+  "Storytelling": [
+    [
+      "Three Act Structure",
+      "Give the lead a goal, make the obvious solution fail, then demand a choice. In a short, let the first action establish the goal. Remove a middle beat and check whether the ending still feels earned."
+    ],
+    [
+      "Opening Hooks",
+      "Start with a visible contradiction. A clock strikes in a town without power. Write the question this raises and identify the frame that answers it. Cut any greeting that delays the clue."
+    ],
+    [
+      "Conflict",
+      "Pair a concrete desire with a cost. To call for help, the hero must make noise. Stage the danger before the choice so viewers understand hesitation even with sound off."
+    ],
+    [
+      "Suspense",
+      "Give the viewer one clue the protagonist lacks. Hold a doorway in the background as a shadow moves. Replay without music to check that the threat still reads."
+    ],
+    [
+      "Pacing",
+      "Mark each change of information on a timeline. Compress repeated actions and hold on irreversible decisions. Try two cuts around a reveal and compare how long a new viewer needs to recognize it."
+    ],
+    [
+      "Character Development",
+      "Repeat a choice under greater pressure. A timid courier avoids a dark street at first and crosses it later to help someone. Keep the framing similar so the difference reads as a decision."
+    ],
+    [
+      "Narrative Resolution",
+      "Return to the opening question with a visible consequence. If the town bell was a warning, show who heard it. Leave a new mystery only after paying off the first clue."
+    ],
+    [
+      "Short Form Storytelling",
+      "Limit the draft to one goal, one reversal and one consequence. Summarize each as a drawable action. If the summary requires backstory, replace a line with a recognizable prop."
+    ]
+  ],
+  "Cinematography": [
+    [
+      "Camera Angles",
+      "Shoot the same encounter from eye height and floor level. Compare how much sky and foreground surround the figure. Choose the view that clarifies the observer and avoid assigning a fixed emotion to an angle."
+    ],
+    [
+      "Camera Movement",
+      "Give a move a destination. Push from the empty square to a light switching on behind glass. Specify start frame, end frame and speed. If the reveal is already obvious, try a locked shot."
+    ],
+    [
+      "Shot Sizes",
+      "Use a wide shot to locate exits, a medium to show action and an insert to reveal a key. Check that the viewer can place the key relative to the door after the cut."
+    ],
+    [
+      "Rule of Thirds",
+      "Place the eyes near an upper intersection and leave space toward the gaze. Compare a centered version for symmetry. Reserve enough room for captions before committing to the crop."
+    ],
+    [
+      "Leading Lines",
+      "Trace the road or railing through a frame sketch. Where it ends, place a clue with sufficient contrast. Check the vertical crop to see if the line still leads into the image."
+    ],
+    [
+      "Depth of Field",
+      "Name the subject that must stay sharp at each beat. Move focus from rain on glass to a face outside. Keep both readable when their spatial relation matters more than the reveal."
+    ],
+    [
+      "Cinematic Lighting Fundamentals",
+      "Motivate the key light with a window or streetlamp. Add a faint edge to separate a dark coat from night. Check a grayscale still for silhouette clarity and log the key direction for the reverse angle."
+    ],
+    [
+      "Visual Continuity",
+      "Sketch screen direction and eyelines before changing angles. If a runner exits right, stage the next entry from the left. Show a turn in frame when deliberately reversing travel."
+    ]
+  ],
+  "Video Editing": [
+    [
+      "Hard Cuts",
+      "Cut during a hand movement and match its position in the next shot. Scrub frame by frame to catch repeated motion. Use a deliberate mismatch only when a jolt serves the scene."
+    ],
+    [
+      "Crossfades",
+      "Overlap two compositions to suggest elapsed time. Align stable landmarks so change is legible. Inspect the midpoint for distracting double faces and shorten the dissolve if it obscures the subject."
+    ],
+    [
+      "Match Cuts",
+      "Connect two scenes with a shared shape or action. Match a round clock to a tunnel opening. Align centers in the actual delivery crop and check that the location change is clear."
+    ],
+    [
+      "Montage",
+      "Choose one progression such as a town slowly emptying. Repeat a framing cue while removing one element per shot. Drop shots that add texture without advancing the progression."
+    ],
+    [
+      "Editing Rhythm",
+      "Tap the intended emphasis of each line. Place cuts near selected stresses and leave a pause before a surprise. Compare a silent pass so music does not hide confusing action."
+    ],
+    [
+      "B-roll",
+      "List the concrete nouns in the voiceover and capture evidence for the least obvious one. Hold the insert long enough to inspect it. Avoid implying unrelated footage documents an event."
+    ],
+    [
+      "Vertical Video Composition",
+      "Block foreground, subject and landmark in a narrow frame. Preview with temporary caption and interface masks. Reframe wide group action into separate reactions if faces become too small."
+    ]
+  ],
+  "Sound Design": [
+    [
+      "Voiceover Clarity",
+      "Record a dry test sentence with quiet and loud consonants. Listen on a small speaker over the intended bed. Reduce competing sounds before raising the whole mix."
+    ],
+    [
+      "Background Music Balancing",
+      "Map narration entrances and lower the music gently before each phrase. Restore it during gaps. Compare at low playback level to catch words masked by melody."
+    ],
+    [
+      "Sound Effects",
+      "Assign a single sound to the key action and place its transient on contact. Add distance through level and room tone. Remove accents that compete with the clue."
+    ],
+    [
+      "Audio Transitions",
+      "Let the next location enter as sound before the image changes. Carry a bell across the cut to connect spaces. Check that the lead does not reveal a surprise early."
+    ],
+    [
+      "Narration Pacing",
+      "Read the script against the scene clock with pauses for breaths. Mark the word that must coincide with the reveal. Shorten the sentence when the pause disappears."
+    ]
+  ],
+  "Prompt Engineering": [
+    [
+      "Prompt Structure",
+      "Write subject, action, location, framing and light in that order. Change one field per trial and keep a record of the input. Remove adjectives that contradict the action."
+    ],
+    [
+      "Negative Prompts",
+      "List observed defects separately from desired features. Only use exclusion controls after verifying support. Compare one exclusion at a time and check for loss of desired detail."
+    ],
+    [
+      "Reference Images",
+      "Choose rights-cleared views that show the defining features without clutter. Record local asset IDs, crop and permitted use. Check which details survive a change in angle."
+    ],
+    [
+      "Character Consistency",
+      "Lock silhouette, palette and one distinctive prop in a character card. Repeat those attributes in every scene prompt. Compare cards before generation and inspect actual frames separately."
+    ],
+    [
+      "Scene Planning",
+      "Write one change per shot with entry state, action and exit state. Pass the exit state into the next shot. Split any beat that requires simultaneous incompatible camera moves."
+    ],
+    [
+      "Model Capability Selection",
+      "List hard constraints before artistic preferences. Exclude candidates with missing evidence for a required output, cost or license. Document why even the highest quality option might be blocked."
+    ],
+    [
+      "Generation Failure Handling",
+      "Preserve a redacted request and error category. Separate invalid inputs from transient failures. Change one variable in a bounded retry and stop before consuming unapproved budget."
+    ]
+  ],
+  "Social Media": [
+    [
+      "YouTube Shorts Production",
+      "Design a vertical opening frame that communicates the premise silently. Preview the payoff with controls overlaid. Verify current platform requirements before delivery and avoid predictions about reach."
+    ],
+    [
+      "Instagram Reels Production",
+      "Create a clear cover crop and check the main action in a narrow preview. Test the loop with sound muted. Confirm current upload and music permissions before publishing."
+    ],
+    [
+      "Roblox Storytelling",
+      "Build an original block-shaped hero around one recognizable accessory. Make a simple spatial rule visible, such as a bridge vanishing after each step. Show the rule once before raising the stakes."
+    ],
+    [
+      "Minecraft Storytelling",
+      "Use a grid to map the route between shelter and danger. Track the same tool across cuts. Introduce the resource constraint visually before the hero solves it."
+    ],
+    [
+      "Educational Content",
+      "State a testable question and show a worked example. Change one variable and invite a prediction. Check the explanation against a source before presenting it as fact."
+    ],
+    [
+      "Advertisements",
+      "Pair each product claim with an approved demonstration. Show the use case before the call to action. Flag unsupported comparisons and remove any simulated result that could mislead."
+    ],
+    [
+      "Thumbnail Composition",
+      "Sketch one focal subject and one opposing shape. Shrink the sketch until details disappear. Keep the title readable and make sure the promised moment appears in the story."
+    ]
+  ],
+  "Content Safety": [
+    [
+      "Media Licensing",
+      "Maintain a ledger of asset origin, rights holder, scope and expiry. Compare intended distribution against recorded permissions. Escalate unclear terms for review before use."
+    ],
+    [
+      "Consent Based Voice Usage",
+      "Document speaker permission for the specific script, channel and reuse period. Keep permission records private. Stop synthesis when authorization is unclear or withdrawn."
+    ],
+    [
+      "Personal Information Protection",
+      "Review backgrounds, filenames and captions for identifiers. Replace real contact details with fictional examples. Check exports again because metadata may retain information removed from the picture."
+    ],
+    [
+      "Synthetic Media Disclosure",
+      "Record which shots or voices were synthesized. Review whether viewers could mistake a reconstruction for evidence. Verify current destination rules and prepare a clear disclosure."
+    ],
+    [
+      "Responsible Publication",
+      "Separate the edit review from the release decision. Check consent, claim evidence, accessibility and audience context. Record who approved the final version and hold unresolved items."
+    ]
+  ]
+}

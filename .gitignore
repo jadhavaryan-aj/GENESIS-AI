@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.env
+runtime/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.obsidian/
+*.pyc
+brain-vault/08-MEMORY/*/
+brain-vault/09-PROJECTS/Active/
+brain-vault/12-EXPERIENCES/*/
+brain-vault/13-DECISIONS/*/
