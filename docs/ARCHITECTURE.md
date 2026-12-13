@@ -1,4 +1,6 @@
 # Architecture
+
+For decisions with a finite set of valid outcomes, the role adapter sends allowed values to Ollama and validates returned selections in Python. This keeps narration separate from styling and prevents generated text from changing a routing decision. The local evaluation script reads indexed evidence and writes diagnostic reports only. It never trains model weights or promotes lessons.
 CLI and HTTP share a Python service. The project root is the trust boundary. Markdown owns knowledge and human-readable records. SQLite owns tasks, approvals and audit history, with disposable search tables. Code owns permissions and workflow constraints. Typed provider output has no execution authority. The vault is a sibling of runtime so caches and secrets stay outside Obsidian.
  
-Small related modules are consolidated by subsystem. Packaged JSON holds the seed catalog, and the CLI replaces duplicate maintenance scripts. Manual reindexing avoids watcher feedback loops. Each installation uses a single trusted operator and a single writer process.
+Small related modules are consolidated by subsystem. Packaged JSON holds the seed catalog, and the CLI replaces duplicate maintenance scripts. Manual reindexing avoids watcher feedback loops. Local planning uses one shared Ollama model with serialized role-specific calls to bound memory use. Role outputs supply creative data and review suggestions. Code retains control of execution and approvals. Each installation uses a single trusted operator and a single writer process.

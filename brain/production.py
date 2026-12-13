@@ -1,8 +1,10 @@
+import json
 import re
 from typing import Annotated
 
 from pydantic import Field, model_validator
 
+from .agents import Output
 from .routing import Recommendation
 from .schemas import ID, Schema, Text
 from .workflows import Workflow
@@ -146,6 +148,7 @@ class Evaluation(Schema):
 
 
 class Plan(Schema):
+    agent_outputs: dict[str, Output] = {}
     project: Project
     story: Story
     characters: list[Character]
@@ -197,6 +200,13 @@ class Plan(Schema):
                 "**Image** " + s.image_prompt,
                 "**Motion** " + s.video_prompt,
             ]
+        if self.agent_outputs:
+            out += ["## Agent contributions"]
+            for role, result in self.agent_outputs.items():
+                out += ["### " + role, "Vault notes · " + ", ".join(result.sources)]
+                out += [
+                    f"- **{k}** · {v}" for k, v in json.loads(result.artifact).items()
+                ]
         out += [
             "## Routing",
             *[

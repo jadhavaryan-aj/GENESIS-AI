@@ -20,7 +20,8 @@ from .production import (
     evaluate,
 )
 from .providers import Brief, provider
-from .routing import Model, Route, candidates, recommend
+from .reasoning import generate_plan
+from .routing import Model, Recommendation, Route, candidates, recommend
 from .schemas import metadata, now
 from .workflows import classify, workflows
 
@@ -217,12 +218,22 @@ class Planner(Index):
             if len(x) > 3
             and x not in ("create", "with", "from", "story", "short", "consistent")
         )
-        evidence = self.context(query, brief=req.brief)
+        # Live agents retrieve their own evidence at dispatch.
+        evidence = (
+            self.context(query, brief=req.brief) if self.cfg.provider == "mock" else ""
+        )
         t.move("CONTEXT_RETRIEVED")
         t.move("PLANNING")
-        char, scenes = draft(i, req)
         routes = [
-            self.route(Route()),
+            (
+                Recommendation(
+                    selected=self.cfg.model,
+                    reason="Configured local Ollama planning model. Zero API charge.",
+                    excluded={},
+                )
+                if self.cfg.provider == "ollama"
+                else self.route(Route())
+            ),
             self.route(
                 Route(
                     category="Image" if i >= 8 else "Video",
@@ -232,6 +243,115 @@ class Planner(Index):
                 )
             ),
         ]
+        local = self.cfg.provider == "ollama"
+        if local:
+            char, scenes, quality, outputs, director = generate_plan(
+                self, t, req, wf, routes, cancel
+            )
+            title = director["title"]
+            advice = director["direction"]
+            sources = list(
+                dict.fromkeys(key for out in outputs.values() for key in out.sources)
+            )
+        else:
+            char, scenes, quality, outputs = self.mock_stages(
+                t, req, i, evidence, routes, wf, cancel
+            )
+            title = "The Last Call" if i in (2, 4) else wf.purpose
+            advice = outputs["Master Director"].artifact
+            sources = [
+                k
+                for k in re.findall(r"^\[([\w-]+)\]", evidence, re.MULTILINE)
+                if self.db.execute("select 1 from notes where id=?", (k,)).fetchone()
+            ]
+        t.move("EVALUATING")
+        plan = Plan(
+            project=Project(id=t.id, request=req, workflow=wf),
+            story=Story(title=title, scenes=scenes),
+            characters=[char],
+            assets=[
+                Asset(id="portrait", description="Original character sheet required")
+            ]
+            + (
+                [Asset(id="bed", description="Cleared music required")]
+                if any("bed" in scene.dependencies for scene in scenes)
+                else []
+            ),
+            advice=advice,
+            agent_outputs=outputs if local else {},
+            **(
+                {
+                    "mode": f"Agent drafts by local Ollama ({self.cfg.model}). "
+                    "Python-validated timeline. No media generated."
+                }
+                if self.cfg.provider == "ollama"
+                else {}
+            ),
+            recommendations=routes,
+            budget=Budget(),
+            quality=quality,
+            sources=sources,
+        )
+        md = plan.markdown()
+        if redact(md) != md:
+            raise ValueError("Potential secret in draft")
+        for ext, data in [("json", plan.model_dump_json(indent=2)), ("md", md)]:
+            atomic(safe(self.r, f"exports/{t.id}.{ext}"), data.encode(), "")
+
+        def save(folder, title, kind, body):
+            m = metadata(title + " " + t.id[:8], kind, "planning", project=t.id)
+            if kind != "project":
+                body += f"\n\nrelated:: [[{project_note}|{plan.story.title}]]"
+            return self.record(folder, m, body)
+
+        note_title = re.sub(r"[^\w .()&-]", "", title)[:90].strip() or "Draft"
+        project_note = save(
+            "09-PROJECTS/" + ("Examples" if example else "Active"),
+            note_title,
+            "project",
+            md
+            + "\n\n## Reading list\n"
+            + "\n".join("- [[" + self.note(key)["path"][:-3] + "]]" for key in sources),
+        )
+        save(
+            "10-CHARACTERS/Character Profiles",
+            "Lead" if local else "Nia",
+            "character",
+            char.model_dump_json(indent=2),
+        )
+        save(
+            "08-MEMORY/Project Context",
+            "Project",
+            "episodic",
+            f"Task {t.id} drafted [[{wf.name}]]. No media produced.",
+        )
+        reason = (
+            f"Task {t.id} selected [[{wf.name}]] by keyword classification. Alternative workflows: "
+            + ", ".join(w.name for _, w in workflows if w != wf)
+            + f". Zero API budget. Evidence {sources}. {routes[0].reason}. Outcome draft exported at {now().isoformat()}."
+        )
+        did = save(
+            "13-DECISIONS/Workflow Selection", "Workflow decision", "decision", reason
+        )
+        self.db.execute("insert into decisions values(?,?,?)", (did, t.id, reason))
+        save(
+            "14-EVALUATION/Test Results",
+            "Plan checks",
+            "evaluation",
+            quality.model_dump_json(indent=2),
+        )
+        save(
+            "12-EXPERIENCES/Quality Evaluations",
+            "Draft experience",
+            "experience",
+            f"Draft {t.id} exported. Deterministic checks {quality.observations}. Awaiting feedback.",
+        )
+        self.index()
+        t.move("PLAN_READY", plan.model_dump(mode="json"))
+        return plan
+
+    def mock_stages(self, t, req, i, evidence, routes, wf, cancel):
+        char, scenes = draft(i, req)
         quality = evaluate(req, scenes, [char], self.cfg.threshold, self.cfg.rubric)
         artifacts = {
             "Research Agent": evidence[:3500] or "No matching local evidence",
@@ -270,89 +390,4 @@ class Planner(Index):
                 execute,
                 cancel,
             )
-        t.move("EVALUATING")
-        sources = [
-            k
-            for k in re.findall(r"^\[([\w-]+)\]", evidence, re.MULTILINE)
-            if self.db.execute("select 1 from notes where id=?", (k,)).fetchone()
-        ]
-        plan = Plan(
-            project=Project(id=t.id, request=req, workflow=wf),
-            story=Story(
-                title="The Last Call" if i in (2, 4) else wf.purpose, scenes=scenes
-            ),
-            characters=[char],
-            assets=[
-                Asset(id="portrait", description="Original character sheet required"),
-                Asset(id="bed", description="Cleared music required"),
-            ],
-            advice=outputs["Master Director"].artifact,
-            **(
-                {
-                    "mode": f"Director advice by local Ollama ({self.cfg.model}). "
-                    "Rule-based scenes. No media generated."
-                }
-                if self.cfg.provider == "ollama"
-                else {}
-            ),
-            recommendations=routes,
-            budget=Budget(),
-            quality=quality,
-            sources=sources,
-        )
-        md = plan.markdown()
-        if redact(md) != md:
-            raise ValueError("Potential secret in draft")
-        for ext, data in [("json", plan.model_dump_json(indent=2)), ("md", md)]:
-            atomic(safe(self.r, f"exports/{t.id}.{ext}"), data.encode(), "")
-
-        def save(folder, title, kind, body):
-            m = metadata(title + " " + t.id[:8], kind, "planning", project=t.id)
-            if kind != "project":
-                body += f"\n\nrelated:: [[{project_note}|{plan.story.title}]]"
-            return self.record(folder, m, body)
-
-        project_note = save(
-            "09-PROJECTS/" + ("Examples" if example else "Active"),
-            plan.story.title,
-            "project",
-            md
-            + "\n\n## Reading list\n"
-            + "\n".join("- [[" + self.note(key)["path"][:-3] + "]]" for key in sources),
-        )
-        save(
-            "10-CHARACTERS/Character Profiles",
-            "Nia",
-            "character",
-            char.model_dump_json(indent=2),
-        )
-        save(
-            "08-MEMORY/Project Context",
-            "Project",
-            "episodic",
-            f"Task {t.id} drafted [[{wf.name}]]. No media produced.",
-        )
-        reason = (
-            f"Task {t.id} selected [[{wf.name}]] by keyword classification. Alternative workflows: "
-            + ", ".join(w.name for _, w in workflows if w != wf)
-            + f". Zero API budget. Evidence {sources}. {routes[0].reason}. Outcome draft exported at {now().isoformat()}."
-        )
-        did = save(
-            "13-DECISIONS/Workflow Selection", "Workflow decision", "decision", reason
-        )
-        self.db.execute("insert into decisions values(?,?,?)", (did, t.id, reason))
-        save(
-            "14-EVALUATION/Test Results",
-            "Plan checks",
-            "evaluation",
-            quality.model_dump_json(indent=2),
-        )
-        save(
-            "12-EXPERIENCES/Quality Evaluations",
-            "Draft experience",
-            "experience",
-            f"Draft {t.id} exported. Deterministic checks {quality.observations}. Awaiting feedback.",
-        )
-        self.index()
-        t.move("PLAN_READY", plan.model_dump(mode="json"))
-        return plan
+        return char, scenes, quality, outputs

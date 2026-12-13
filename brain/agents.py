@@ -2,7 +2,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 
 from .memory import redact
-from .schemas import Schema, Text, uid
+from .schemas import ID, Schema, Text, uid
 from .seed import roles, slug
 
 
@@ -13,6 +13,8 @@ class Input(Schema):
 
 class Output(Schema):
     artifact: Text
+    sources: list[ID] = []
+    model: str | None = None
 
 
 class Agent(Schema):

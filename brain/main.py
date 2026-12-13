@@ -131,7 +131,7 @@ def export():
 
 @app.command()
 def plan(brief: str, duration_ms: int | None = None):
-    """Create a simulated planning package in runtime/exports."""
+    """Create a planning package with the configured provider in runtime/exports."""
     show(service().plan(Request(brief=brief, duration_ms=duration_ms)))
 
 
@@ -146,11 +146,16 @@ def add(
     task: str = typer.Option(..., prompt=True),
     observation: str = typer.Option(..., prompt=True),
     feedback: str = typer.Option(..., prompt=True),
-    hypothesis: str = typer.Option(..., prompt=True),
+    hypothesis: str | None = typer.Option(
+        None, help="Optional with Ollama. Required in mock mode."
+    ),
 ):
     """Create an evidence-linked proposal for review."""
+    s = service()
+    if not hypothesis and s.cfg.provider == "mock":
+        hypothesis = typer.prompt("Hypothesis")
     show(
-        service().feedback(
+        s.feedback(
             Experience(
                 task=task,
                 observation=observation,

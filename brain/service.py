@@ -10,6 +10,7 @@ from . import VERSION
 from .memory import atomic, digest, encode, lock, parse, redact, safe
 from .planner import Planner
 from .providers import Ollama
+from .reasoning import invoke
 from .schemas import ID, Schema, Text, metadata, now, uid
 
 
@@ -17,7 +18,7 @@ class Experience(Schema):
     task: ID
     observation: Text
     feedback: Text
-    hypothesis: Text
+    hypothesis: Text | None = None
 
 
 class Proposal(Schema):
@@ -63,7 +64,36 @@ class Brain(Planner):
             task = self.task(x.task)
             if task["state"] != "PLAN_READY":
                 raise ValueError("Feedback needs a finished draft")
-            lesson = redact(" ".join(x.hypothesis.split()))
+            lesson = redact(" ".join((x.hypothesis or "").split()))
+            review = ""
+            if self.cfg.provider == "ollama":
+                result = task["result"]
+                out = invoke(
+                    self,
+                    "Learning Agent",
+                    result["project"]["request"]["brief"],
+                    0,
+                    {
+                        "observation": redact(x.observation),
+                        "feedback": redact(x.feedback),
+                        "operator_hypothesis": lesson,
+                        "checks": result["quality"]["observations"],
+                        "script": [
+                            scene["narration"]["text"]
+                            for scene in result["story"]["scenes"]
+                        ],
+                    },
+                )
+                analysis = json.loads(out.artifact)
+                lesson = lesson or analysis["lesson"]
+                review = f"\n\n## Learning Agent · {out.model}\n{analysis['lesson']}\n\nSuggested test · {analysis['test']}\n\nVault notes · {', '.join(out.sources)}"
+                with self.db as db:
+                    db.execute(
+                        "insert into runs(task,agent,attempt,output) values(?,?,?,?)",
+                        (x.task, "learning-agent", 0, out.model_dump_json()),
+                    )
+            if not lesson:
+                raise ValueError("Mock feedback requires a hypothesis")
             for p in self.proposals():
                 if p.lesson.casefold() == lesson.casefold():
                     return p
@@ -88,7 +118,7 @@ class Brain(Planner):
             self.record(
                 "12-EXPERIENCES/Improvement Proposals",
                 m,
-                f"Evidence [[{fid}]]\n\n## Hypothesis\n{lesson}\n\nReview for conflict with {[r['id'] for r in related]} before approval. One example only.",
+                f"Evidence [[{fid}]]\n\n## Hypothesis\n{lesson}\n\nReview for conflict with {[r['id'] for r in related]} before approval. One example only.{review}",
             )
             self.index()
             p = Proposal(
@@ -159,6 +189,7 @@ class Brain(Planner):
             version=VERSION,
             notes=self.db.execute("select count(*) from notes").fetchone()[0],
             provider=self.cfg.provider,
+            model=self.cfg.model if self.cfg.provider == "ollama" else None,
             fts5=self.fts,
             pending=sum(p.status == "pending" for p in self.proposals()),
         )
